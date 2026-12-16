@@ -35,6 +35,17 @@
 
 ## 获取
 
+### 方式 A：直接下载 exe（推荐，无需 Python）
+
+到 [Releases](https://github.com/Solitaryers/beeline-auto-study/releases/latest) 下载
+`beeline-auto-study-v1.0.1-exe-win64.zip`，解压后双击 **`beeline-auto-study.exe`** 就能用。
+Windows 10/11 64 位，**不用装 Python、不用 pip、不用浏览器**。
+登录态 / 断点进度 / 日志都写在 exe 同目录的 `.beeline/` 里（删掉该文件夹即清除数据）。
+
+> exe 由 PyInstaller 打包为单文件程序，个别杀毒软件可能对未签名程序误报；介意的话用方式 B，或运行 `build_exe.bat` 自己构建。
+
+### 方式 B：源码运行（需要 Python 3.10+）
+
 ```powershell
 git clone https://github.com/Solitaryers/beeline-auto-study.git
 cd beeline-auto-study
@@ -45,8 +56,9 @@ cd beeline-auto-study
 ## 快速开始
 
 ```powershell
-# 方式一：图形界面（推荐）
-双击  启动界面.bat
+# 方式一：图形界面
+双击  beeline-auto-study.exe   （exe 版，无需 Python）
+双击  启动界面.bat             （源码版，需要 Python 3.10+）
 
 # 方式二：命令行
 python beeline_study.py login --user <你的账号>       # 登录并保存登录态
@@ -116,6 +128,8 @@ beeline_api.py      HTTP 客户端（登录、token 续期、5xx 重试、退避
 docs/界面截图.png    界面截图
 legacy/browser-playwright/  早期用 Playwright 驱动浏览器的版本（未针对真实站点校准，仅供研究）
 启动界面.bat         双击启动界面（自动切 UTF-8 代码页，避免中文日志乱码）
+build_exe.bat       用 PyInstaller 重新构建 exe（仅构建时需要 Python + pyinstaller）
+assets/             exe 图标（app.ico）与 Windows 版本信息（version_info.txt）
 ```
 
 运行产物都在 `.beeline/`（已被 `.gitignore` 排除）：`token.json`（登录态）、`progress.json`（断点）、
@@ -138,6 +152,13 @@ A：进度每步都原子落盘，下次启动自动跳过已完成的、从断�
 **Q：接口变了怎么办？**
 A：`legacy/browser-playwright/api_probe.py` 是只读探针（`whoami` / `courses` / `course <id>` / `raw GET <path>`），
 在那个目录里运行就能快速验证接口是否还有效。
+
+**Q：为什么有的电脑双击 `启动界面.bat` 没反应？**
+A：`.bat` 只是个启动器，那台电脑需要装有 Python 3.10+ 且在 PATH 里（Win10/11 自带的
+`WindowsApps\python.exe` 是个会跳商店的占位符，不算）。不想装 Python 的话，直接下载 Release 里的 exe 版。
+
+**Q：exe 版的登录态、进度存在哪？**
+A：exe 同目录的 `.beeline/`（`token.json`、`progress.json`、`logs/`、`reports/`），和源码版一样；放到桌面也能用，别放 `Program Files`（只读）。
 
 ## 开发笔记（想复刻的话）
 

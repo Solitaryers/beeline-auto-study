@@ -47,7 +47,12 @@ from typing import Any, Callable, Iterable
 
 from beeline_api import ApiResult, BeelineAPI, SVC_LEARNING, sleep_backoff
 
-ROOT = Path(__file__).resolve().parent
+# 打包成 exe（PyInstaller）后 __file__ 指向临时解包目录 _MEIPASS，
+# 状态必须落在 exe 旁边，否则每次运行都会丢 token / 进度 / 报告。
+if getattr(sys, "frozen", False):
+    ROOT = Path(sys.executable).resolve().parent
+else:
+    ROOT = Path(__file__).resolve().parent
 STATE_DIR = ROOT / ".beeline"
 TOKEN_FILE = STATE_DIR / "token.json"
 PROGRESS_FILE = STATE_DIR / "progress.json"

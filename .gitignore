@@ -10,6 +10,8 @@ state.json
 # ---- 逆向勘察的一次性产物（大体积、含个人数据） ----
 .scratch/
 dist/
+build/
+*.spec
 
 # ---- Python ----
 __pycache__/
